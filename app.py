@@ -1,57 +1,208 @@
-"""Chatbot UPQ (Streamlit). Carga modelo, recibe input, aplica fallback y responde.
+"""Asistente virtual UPQ con Polo y Poli (Streamlit).
+
+El modelo (TF-IDF + Regresión Logística) clasifica la intención; Polo o Poli
+dan la respuesta según el tema. Todo corre en local.
 
 Uso:  streamlit run app.py
 """
+import html
+import json
+import re
+from pathlib import Path
+
 import joblib
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 import utils  # noqa: F401  (necesario para deserializar el vectorizador)
+import personajes as pj
 
 UMBRAL_DEFECTO = 0.40
-FALLBACK = (
-    "Lo siento, no estoy seguro de haber entendido tu pregunta. Puedo ayudarte con: ubicación, "
-    "contacto, oferta educativa, admisión, costos, becas, calendario, estadía, servicio social, "
-    "titulación, inglés, trámites escolares y servicios del campus. "
-    "¿Podrías reformularla? También puedes consultar https://www.upq.mx"
-)
+RAIZ = Path(__file__).parent
+SUGERIDAS = [
+    "¿Cuál es la historia de la UPQ?",
+    "¿Qué carreras hay?",
+    "¿Cómo me inscribo?",
+    "¿Dónde está el reglamento?",
+    "¿Cuál es el calendario escolar?",
+    "¿Hay becas?",
+]
 
-st.set_page_config(page_title="Asistente UPQ", page_icon="🎓")
+# Paletas: claro y oscuro (azul marino)
+TEMAS = {
+    "Claro": {
+        "scheme": "light", "fondo": "#F7F2FC", "tarjeta": "#FFFFFF", "linea": "#E3D8F2", "borde": "#CDBDE6",
+        "tinta": "#1E1538", "suave": "#6D5F8C", "usuario": "#2A1458", "chip": "#EFE7FA",
+        "polo": "#2152E8", "poli": "#E03A5B", "magenta": "#D6277F",
+        "b1": "#2A1458", "b2": "#8A2BA8", "b3": "#D6277F", "b4": "#FF9A3C",
+    },
+    "Oscuro": {
+        "scheme": "dark", "fondo": "#0B1A33", "tarjeta": "#12294D", "linea": "#25406E", "borde": "#34568F",
+        "tinta": "#E8EEFA", "suave": "#9DB0D3", "usuario": "#2F5BD8", "chip": "#1C3763",
+        "polo": "#7FA3FF", "poli": "#FF8DA3", "magenta": "#FF5CA8",
+        "b1": "#0B1A33", "b2": "#17356F", "b3": "#5A3190", "b4": "#D2507A",
+    },
+}
+ESCALAS = {"Normal": 1.0, "Grande": 1.18}
+
+st.set_page_config(page_title="Polo y Poli · Asistentes UPQ", page_icon="🐦", initial_sidebar_state="collapsed")
 
 
 @st.cache_resource
 def cargar():
-    modelo = joblib.load("modelos/modelo.pkl")
-    vectorizador = joblib.load("modelos/vectorizador.pkl")
-    respuestas = pd.read_csv("datos/corpus_upq.csv").drop_duplicates("intencion").set_index("intencion")["respuesta"].to_dict()
+    modelo = joblib.load(RAIZ / "modelos" / "modelo.pkl")
+    vectorizador = joblib.load(RAIZ / "modelos" / "vectorizador.pkl")
+    respuestas = (
+        pd.read_csv(RAIZ / "datos" / "corpus_upq.csv")
+        .drop_duplicates("intencion")
+        .set_index("intencion")["respuesta"]
+        .to_dict()
+    )
     return modelo, vectorizador, respuestas
+
+
+def estilos(tema: str, tamano: str) -> str:
+    t = TEMAS[tema]
+    variables = ":root{color-scheme:%s;%s--escala:%s;}" % (
+        t["scheme"], "".join(f"--{k}:{v};" for k, v in t.items() if k != "scheme"), ESCALAS[tamano]
+    )
+    css = (RAIZ / "estilos.css").read_text(encoding="utf-8")
+    css = css.replace("__POLO__", pj.PERSONAJES["polo"]["avatar"]).replace("__POLI__", pj.PERSONAJES["poli"]["avatar"])
+    return f"<style>{variables}{css}</style>"
+
+
+def texto_html(texto: str) -> str:
+    """Escapa el texto y convierte las URL en enlaces."""
+    seguro = html.escape(texto)
+    seguro = re.sub(
+        r"(https?://[^\s<]*[^\s<.,;:)])",
+        r'<a href="\1" target="_blank" rel="noopener">\1</a>',
+        seguro,
+    )
+    return seguro.replace("\n", "<br>")
+
+
+def para_voz(texto: str) -> str:
+    """Quita lo que suena mal al leerlo en voz alta (enlaces y correos)."""
+    texto = re.sub(r"\S+@\S+", "el correo indicado en pantalla", texto)
+    texto = re.sub(r"https?://\S+", "el sitio de la UPQ", texto)
+    return texto.replace("«", "").replace("»", "")
+
+
+def mensaje_html(m: dict) -> str:
+    if m["quien"] == "usuario":
+        return f'<div class="fila usuario"><div class="burbuja">{texto_html(m["texto"])}</div></div>'
+    p = pj.PERSONAJES[m["quien"]]
+    meta = f'<div class="meta">{html.escape(m["info"])}</div>' if m.get("info") and st.session_state.detalles else ""
+    return (
+        f'<div class="fila {m["quien"]}"><div class="av {m["quien"]}" role="img" aria-label="{p["nombre"]}"></div>'
+        f'<div class="col"><div class="quien"><b>{p["nombre"]}</b>{p["rol"]}</div>'
+        f'<div class="burbuja">{texto_html(m["texto"])}</div>{meta}</div></div>'
+    )
+
+
+def saludo_inicial() -> list[dict]:
+    return [
+        {"quien": "polo", "texto": pj.SALUDO_POLO, "info": None},
+        {"quien": "poli", "texto": pj.SALUDO_POLI, "info": None},
+    ]
+
+
+def responder(texto: str, umbral: float) -> list[dict]:
+    probas = modelo.predict_proba(vectorizador.transform([texto]))[0]
+    i = probas.argmax()
+    intencion, confianza = modelo.classes_[i], float(probas[i])
+
+    if confianza < umbral:
+        info = f"No reconocida · mejor candidata: {intencion} ({confianza:.0%} < {umbral:.0%})"
+        return [{"quien": pj.QUIEN_NO_ENTIENDE, "texto": pj.FALLBACK, "info": info}]
+
+    info = f"Intención: {intencion} · confianza: {confianza:.0%}"
+    if intencion == "saludo":
+        msgs = saludo_inicial()
+        msgs[-1]["info"] = info
+        return msgs
+    if intencion == "despedida":
+        return [{"quien": "poli", "texto": pj.DESPEDIDA, "info": info}]
+    quien = pj.RESPONDE.get(intencion, pj.QUIEN_NO_ENTIENDE)
+    return [{"quien": quien, "texto": pj.con_entrada(quien, respuestas[intencion]), "info": info}]
+
+
+def preguntar(texto: str):
+    st.session_state.pendiente = texto
 
 
 modelo, vectorizador, respuestas = cargar()
 
-st.title("🎓 Asistente virtual UPQ")
-st.caption("Universidad Politécnica de Querétaro · Clasificador de intenciones (TF-IDF + ML supervisado, ejecución local)")
-umbral = st.sidebar.slider("Umbral de confianza", 0.10, 0.90, UMBRAL_DEFECTO, 0.05)
-if st.sidebar.button("Limpiar chat"):
-    st.session_state.mensajes = []
-
+# ---------- Estado ----------
 if "mensajes" not in st.session_state:
-    st.session_state.mensajes = [{"rol": "assistant", "texto": respuestas["saludo"], "info": None}]
+    st.session_state.mensajes = saludo_inicial()
 
-for m in st.session_state.mensajes:
-    with st.chat_message(m["rol"]):
-        st.write(m["texto"])
-        if m["info"]:
-            st.caption(m["info"])
+# El tema y el tamaño se leen antes de dibujar los controles (valen lo del rerun anterior)
+st.markdown(estilos(st.session_state.get("tema", "Claro"), st.session_state.get("tamano", "Normal")), unsafe_allow_html=True)
 
-if entrada := st.chat_input("Escribe tu pregunta sobre la UPQ..."):
-    st.session_state.mensajes.append({"rol": "user", "texto": entrada, "info": None})
-    probas = modelo.predict_proba(vectorizador.transform([entrada]))[0]
-    i = probas.argmax()
-    intencion, confianza = modelo.classes_[i], float(probas[i])
-    if confianza >= umbral:
-        texto, info = respuestas[intencion], f"Intención: {intencion} · confianza: {confianza:.0%}"
-    else:
-        texto, info = FALLBACK, f"Fallback · mejor candidata: {intencion} ({confianza:.0%} < {umbral:.0%})"
-    st.session_state.mensajes.append({"rol": "assistant", "texto": texto, "info": info})
-    st.rerun()
+# ---------- Configuración ----------
+with st.popover("Configuración", icon=":material/settings:"):
+    st.markdown("### Configuración")
+    st.radio("Tema", list(TEMAS), key="tema", horizontal=True)
+    st.radio("Tamaño del texto", list(ESCALAS), key="tamano", horizontal=True)
+    st.toggle("Leer las respuestas en voz alta", value=False, key="voz_salida")
+    st.toggle("Mostrar intención y confianza", value=True, key="detalles")
+    st.slider("Umbral de confianza", 0.10, 0.90, value=UMBRAL_DEFECTO, step=0.05, key="umbral",
+              help="Si el modelo está menos seguro que este valor, Polo pide que reformules la pregunta.")
+    if st.button("Limpiar chat"):
+        st.session_state.mensajes = saludo_inicial()
+        st.rerun()
+    st.caption("Para preguntar con la voz usa el micrófono junto a la caja de texto (Chrome o Edge).")
+
+# ---------- Entrada ----------
+entrada = st.chat_input("Escribe o dicta tu pregunta sobre la UPQ")
+if not entrada:
+    entrada = st.session_state.pop("pendiente", None)
+hablar = []
+if entrada:
+    st.session_state.mensajes.append({"quien": "usuario", "texto": entrada, "info": None})
+    nuevos = responder(entrada, st.session_state.umbral)
+    st.session_state.mensajes.extend(nuevos)
+    if st.session_state.voz_salida:
+        hablar = [{"texto": para_voz(m["texto"]), "quien": m["quien"]} for m in nuevos]
+
+# ---------- Encabezado ----------
+st.markdown(
+    '<div class="banner"><div class="sol"></div>'
+    '<div class="texto"><h1>Pregúntale a Polo y Poli</h1>'
+    "<p>Resuelven tus dudas sobre la Universidad Politécnica de Querétaro: historia, admisión, calendario, reglamento, becas y más.</p></div>"
+    '<div class="duo"><div class="av polo"></div><div class="av poli"></div></div></div>',
+    unsafe_allow_html=True,
+)
+
+# ---------- Conversación ----------
+st.markdown(
+    '<div class="chat">' + "".join(mensaje_html(m) for m in st.session_state.mensajes) + "</div>",
+    unsafe_allow_html=True,
+)
+
+if len(st.session_state.mensajes) <= 2:
+    st.markdown('<div class="sugeridas">Empieza con una de estas</div>', unsafe_allow_html=True)
+    columnas = st.columns(3)
+    for n, q in enumerate(SUGERIDAS):
+        columnas[n % 3].button(q, key=f"sug{n}", on_click=preguntar, args=(q,))
+
+# ---------- Voz y desplazamiento (se ejecuta en el navegador) ----------
+voz_js = (RAIZ / "voz.js").read_text(encoding="utf-8")
+SCRIPT = f"""<script>
+const p = window.parent;
+if (!p.__upq) {{
+  const s = p.document.createElement('script');
+  s.textContent = {json.dumps(voz_js)};
+  p.document.head.appendChild(s);
+}}
+p.__upqLang = 'es-MX';
+{"p.__upq.hablar(" + json.dumps(hablar) + ");" if hablar else ("" if st.session_state.voz_salida else "p.__upq.detener();")}
+p.__upq.bajar();
+</script><!-- n={len(st.session_state.mensajes)} -->"""
+if hasattr(st, "iframe"):
+    st.iframe(SCRIPT, height=1)
+else:  # versiones anteriores de Streamlit
+    components.html(SCRIPT, height=0)

@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap');
+
+/* Las variables de color (--fondo, --tarjeta, --tinta...) se inyectan desde app.py según el tema */
+
+html, body, .stApp, [data-testid="stAppViewContainer"]{ font-family:'Figtree',system-ui,sans-serif; color:var(--tinta); }
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"]{ background:var(--fondo) !important; }
+#MainMenu, footer, [data-testid="stHeader"], [data-testid="stToolbar"]{ display:none !important; }
+.block-container{ max-width:820px; padding:1rem 1rem 7rem; }
+
+/* ---------- Configuración ---------- */
+[data-testid="stPopover"]{ display:flex; justify-content:flex-end; margin-bottom:10px; }
+[data-testid="stPopover"] button{
+  border-radius:999px; border:1.5px solid var(--borde); background:var(--tarjeta); color:var(--tinta);
+  font-family:'Figtree',system-ui,sans-serif; font-weight:600; padding:.35rem 1rem;
+}
+[data-testid="stPopover"] button *{ color:var(--tinta) !important; }
+[data-testid="stPopover"] button:hover{ border-color:var(--magenta); }
+[data-testid="stPopoverBody"]{ background:var(--tarjeta) !important; border:1px solid var(--linea); border-radius:16px; }
+[data-testid="stPopoverBody"], [data-testid="stPopoverBody"] *{ color:var(--tinta); font-family:'Figtree',system-ui,sans-serif; }
+[data-testid="stPopoverBody"] h3{ font-family:'Bricolage Grotesque',system-ui,sans-serif; font-weight:800; margin:0 0 .4rem; }
+[data-testid="stPopoverBody"] [data-testid="stCaptionContainer"] *{ color:var(--suave); }
+
+/* ---------- Encabezado ---------- */
+.banner{
+  position:relative; overflow:hidden; border-radius:28px; color:#fff;
+  padding:30px 32px; min-height:190px;
+  background:linear-gradient(180deg,var(--b1) 0%,var(--b2) 48%,var(--b3) 78%,var(--b4) 100%);
+  display:flex; align-items:center; justify-content:space-between; gap:20px;
+}
+.banner .sol{
+  position:absolute; right:34px; bottom:-92px; width:250px; height:250px; border-radius:50%;
+  background:linear-gradient(180deg,#FFE27A 0%,#FF7DA8 100%); opacity:.9;
+  -webkit-mask:linear-gradient(#000,#000) top/100% 52% no-repeat, repeating-linear-gradient(180deg,#000 0 9px,transparent 9px 15px) bottom/100% 48% no-repeat;
+          mask:linear-gradient(#000,#000) top/100% 52% no-repeat, repeating-linear-gradient(180deg,#000 0 9px,transparent 9px 15px) bottom/100% 48% no-repeat;
+}
+.banner .texto{ position:relative; z-index:2; max-width:430px; }
+.banner h1{
+  font-family:'Bricolage Grotesque',system-ui,sans-serif; font-weight:800; letter-spacing:-.02em;
+  font-size:2.2rem; line-height:1.05; margin:0 0 10px; padding:0; color:#fff !important;
+}
+.banner p{ margin:0; font-size:1rem; line-height:1.45; color:#FBE9FF !important; }
+.banner .duo{ position:relative; z-index:2; display:flex; flex-shrink:0; padding-right:8px; }
+.banner .duo .av{ width:112px; height:112px; border:4px solid #fff; box-shadow:0 8px 22px rgba(20,5,50,.35); }
+.banner .duo .av + .av{ margin-left:-24px; }
+
+/* ---------- Avatares ---------- */
+.av{ border-radius:50%; background-size:cover; background-position:center; flex-shrink:0; }
+.av.polo{ background-image:url("__POLO__"); }
+.av.poli{ background-image:url("__POLI__"); }
+
+/* ---------- Conversación ---------- */
+.chat{ margin-top:22px; }
+.fila{ display:flex; gap:12px; margin:18px 0; align-items:flex-start; }
+.fila .av{ width:48px; height:48px; border:3px solid var(--c); }
+.fila.polo{ --c:var(--polo); }
+.fila.poli{ --c:var(--poli); }
+.fila .col{ min-width:0; max-width:min(600px,100%); }
+.fila .quien{ font-size:.82rem; margin:0 0 5px 2px; color:var(--suave); }
+.fila .quien b{ color:var(--c); font-weight:700; margin-right:8px; }
+.burbuja{
+  background:var(--tarjeta); color:var(--tinta); border:1px solid var(--linea); border-left:5px solid var(--c);
+  border-radius:6px 20px 20px 20px; padding:13px 17px; line-height:1.6; font-size:calc(1rem * var(--escala));
+  overflow-wrap:anywhere;
+}
+.burbuja a{ color:var(--c); font-weight:600; text-underline-offset:3px; }
+.meta{ font-size:.75rem; color:var(--suave); margin:6px 0 0 2px; }
+.fila.usuario{ justify-content:flex-end; }
+.fila.usuario .burbuja{
+  background:var(--usuario); color:#fff; border:none; border-radius:20px 6px 20px 20px; max-width:80%;
+}
+.fila.usuario .burbuja a{ color:#FFD7EC; }
+
+/* ---------- Preguntas sugeridas ---------- */
+.sugeridas{ font-weight:600; font-size:.95rem; margin:26px 0 8px; color:var(--tinta); }
+.stButton > button{
+  width:100%; border-radius:999px; border:1.5px solid var(--borde); background:var(--tarjeta); color:var(--tinta);
+  font-family:'Figtree',system-ui,sans-serif; font-weight:600; font-size:.92rem; padding:.45rem .9rem;
+  transition:border-color .15s, color .15s;
+}
+.stButton > button *{ color:inherit !important; }
+.stButton > button:hover{ border-color:var(--magenta); color:var(--magenta); background:var(--tarjeta); }
+.stButton > button:focus-visible{ outline:3px solid rgba(214,39,127,.35); outline-offset:2px; }
+
+/* ---------- Caja de texto (texto siempre legible en ambos temas) ---------- */
+[data-testid="stBottom"], [data-testid="stBottom"] > div, [data-testid="stBottomBlockContainer"]{ background:var(--fondo) !important; }
+[data-testid="stChatInput"]{
+  background:var(--tarjeta) !important; border:1.5px solid var(--borde) !important; border-radius:18px;
+}
+[data-testid="stChatInput"]:focus-within{ border-color:var(--magenta) !important; box-shadow:0 0 0 3px rgba(214,39,127,.2); }
+[data-testid="stChatInput"] div,
+[data-testid="stChatInput"] [data-baseweb="textarea"],
+[data-testid="stChatInput"] [data-baseweb="base-input"],
+[data-testid="stChatInput"] textarea{
+  background:transparent !important; color:var(--tinta) !important; -webkit-text-fill-color:var(--tinta) !important;
+  caret-color:var(--magenta); font-family:'Figtree',system-ui,sans-serif; font-size:calc(1rem * var(--escala));
+}
+[data-testid="stChatInput"] textarea{ padding-right:56px !important; }
+[data-testid="stChatInput"] textarea::placeholder{ color:var(--suave) !important; -webkit-text-fill-color:var(--suave) !important; opacity:1 !important; }
+[data-testid="stChatInputSubmitButton"]{ background:var(--chip) !important; color:var(--tinta) !important; }
+[data-testid="stChatInputSubmitButton"] svg{ fill:var(--tinta); }
+
+/* ---------- Botón de micrófono (lo crea voz.js) ---------- */
+#upq-mic{
+  position:fixed; z-index:1000; width:40px; height:40px; border-radius:50%; border:none; cursor:pointer;
+  display:none; align-items:center; justify-content:center; padding:0;
+  background:var(--chip); color:var(--tinta);
+}
+#upq-mic svg{ width:20px; height:20px; fill:currentColor; }
+#upq-mic:hover{ background:var(--magenta); color:#fff; }
+#upq-mic:focus-visible{ outline:3px solid rgba(214,39,127,.5); outline-offset:2px; }
+#upq-mic.on{ background:var(--magenta); color:#fff; animation:upq-pulso 1.2s ease-out infinite; }
+@keyframes upq-pulso{ 0%{ box-shadow:0 0 0 0 rgba(214,39,127,.55); } 100%{ box-shadow:0 0 0 14px rgba(214,39,127,0); } }
+#upq-aviso{
+  position:fixed; z-index:1000; left:50%; transform:translateX(-50%); bottom:92px; max-width:min(560px,90vw);
+  background:var(--usuario); color:#fff; padding:8px 16px; border-radius:999px; font-size:.9rem;
+  font-family:'Figtree',system-ui,sans-serif; display:none; text-align:center;
+}
+@media (prefers-reduced-motion:reduce){ #upq-mic.on{ animation:none; } }
+
+@media (max-width:640px){
+  .banner{ flex-direction:column; align-items:flex-start; padding:24px 22px; }
+  .banner h1{ font-size:1.8rem; }
+  .banner .duo .av{ width:88px; height:88px; }
+  .banner .sol{ right:-40px; }
+  .fila .av{ width:40px; height:40px; }
+}
+
+/* ---------- Opciones de la configuración (contraste en ambos temas) ---------- */
+[data-baseweb="radio"] > div:first-child{ border:2px solid var(--borde) !important; }
+[data-baseweb="radio"]:has(input:not(:checked)) > div:first-child{ background:var(--tarjeta) !important; }
+[data-baseweb="radio"]:has(input:checked) > div:first-child{ background:var(--magenta) !important; border-color:var(--magenta) !important; }

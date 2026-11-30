@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A1C78"/><stop offset=".6" stop-color="#C02D93"/><stop offset="1" stop-color="#FF8F5A"/>
+    </linearGradient>
+    <linearGradient id="cristal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A24BE0"/><stop offset="1" stop-color="#4B1D8F"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#fondo)"/>
+  <circle cx="100" cy="196" r="62" fill="#FFD36B" opacity=".55"/>
+  <!-- plumas de la cresta -->
+  <g fill="#2152E8" stroke="#13318F" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M66 62 Q50 28 84 42 Z"/><path d="M82 52 Q80 14 106 40 Z"/>
+    <path d="M100 48 Q116 8 128 42 Z"/><path d="M118 54 Q146 26 142 62 Z"/>
+  </g>
+  <!-- cuerpo: chamarra universitaria -->
+  <path d="M26 200 Q30 152 68 140 L132 140 Q170 152 174 200 Z" fill="#1B2A5C"/>
+  <path d="M26 200 Q28 158 56 146 L72 152 Q56 172 60 200 Z" fill="#F4E9E4"/>
+  <path d="M174 200 Q172 158 144 146 L128 152 Q144 172 140 200 Z" fill="#F4E9E4"/>
+  <path d="M60 200 Q56 172 72 152" fill="none" stroke="#1B2A5C" stroke-width="3"/>
+  <path d="M140 200 Q144 172 128 152" fill="none" stroke="#1B2A5C" stroke-width="3"/>
+  <ellipse cx="100" cy="142" rx="24" ry="13" fill="#2152E8"/>
+  <path d="M70 142 Q100 164 130 142 L130 152 Q100 174 70 152 Z" fill="#fff"/>
+  <circle cx="120" cy="178" r="12" fill="#E8503A"/>
+  <text x="120" y="183.5" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="15" text-anchor="middle" fill="#fff">P</text>
+  <!-- cabeza -->
+  <ellipse cx="100" cy="92" rx="54" ry="47" fill="#2152E8" stroke="#13318F" stroke-width="3"/>
+  <ellipse cx="72" cy="112" rx="18" ry="12" fill="#3F78FF" opacity=".6"/>
+  <ellipse cx="128" cy="112" rx="18" ry="12" fill="#3F78FF" opacity=".6"/>
+  <!-- pico abierto -->
+  <path d="M70 108 Q100 154 130 108 Z" fill="#FFB02E" stroke="#B86A00" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M78 111 Q100 140 122 111 Z" fill="#5A1030"/>
+  <ellipse cx="100" cy="128" rx="11" ry="6" fill="#FF5C8A"/>
+  <path d="M66 104 Q100 82 134 104 Q130 116 100 117 Q70 116 66 104 Z" fill="#FFB02E" stroke="#B86A00" stroke-width="2.5" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="97" rx="14" ry="3.5" fill="#FFD36B" opacity=".8"/>
+  <!-- lentes -->
+  <path d="M93 80 L107 80" stroke="#150A30" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="76" cy="80" r="17" fill="url(#cristal)" stroke="#150A30" stroke-width="3.5"/>
+  <circle cx="124" cy="80" r="17" fill="url(#cristal)" stroke="#150A30" stroke-width="3.5"/>
+  <ellipse cx="69" cy="73" rx="6" ry="3.5" fill="#fff" opacity=".65" transform="rotate(-30 69 73)"/>
+  <ellipse cx="117" cy="73" rx="6" ry="3.5" fill="#fff" opacity=".65" transform="rotate(-30 117 73)"/>
+</svg>
