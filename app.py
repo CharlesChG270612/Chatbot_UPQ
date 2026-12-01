@@ -17,6 +17,7 @@ import streamlit.components.v1 as components
 
 import utils  # noqa: F401  (necesario para deserializar el vectorizador)
 import personajes as pj
+import fondos
 
 UMBRAL_DEFECTO = 0.40
 RAIZ = Path(__file__).parent
@@ -32,16 +33,16 @@ SUGERIDAS = [
 # Paletas: claro y oscuro (azul marino)
 TEMAS = {
     "Claro": {
-        "scheme": "light", "fondo": "#F7F2FC", "tarjeta": "#FFFFFF", "linea": "#E3D8F2", "borde": "#CDBDE6",
+        "scheme": "light", "fondo": "#BFE6FF", "tarjeta": "#FFFFFF", "linea": "#E3D8F2", "borde": "#CDBDE6",
         "tinta": "#1E1538", "suave": "#6D5F8C", "usuario": "#2A1458", "chip": "#EFE7FA",
         "polo": "#2152E8", "poli": "#E03A5B", "magenta": "#D6277F",
-        "b1": "#2A1458", "b2": "#8A2BA8", "b3": "#D6277F", "b4": "#FF9A3C",
+        "b1": "#17358A", "b2": "#2D63C9", "b3": "#1FA6C8", "b4": "#FFA24A", "vel": "rgba(191,230,255,.8)",
     },
     "Oscuro": {
         "scheme": "dark", "fondo": "#0B1A33", "tarjeta": "#12294D", "linea": "#25406E", "borde": "#34568F",
         "tinta": "#E8EEFA", "suave": "#9DB0D3", "usuario": "#2F5BD8", "chip": "#1C3763",
         "polo": "#7FA3FF", "poli": "#FF8DA3", "magenta": "#FF5CA8",
-        "b1": "#0B1A33", "b2": "#17356F", "b3": "#5A3190", "b4": "#D2507A",
+        "b1": "#0A1A3D", "b2": "#12408A", "b3": "#137F9E", "b4": "#E58A3A", "vel": "rgba(6,18,42,.82)",
     },
 }
 ESCALAS = {"Normal": 1.0, "Grande": 1.18}
@@ -64,11 +65,12 @@ def cargar():
 
 def estilos(tema: str, tamano: str) -> str:
     t = TEMAS[tema]
-    variables = ":root{color-scheme:%s;%s--escala:%s;}" % (
-        t["scheme"], "".join(f"--{k}:{v};" for k, v in t.items() if k != "scheme"), ESCALAS[tamano]
+    variables = ":root{color-scheme:%s;%s--escala:%s;--fondo-img:url(\"%s\");}" % (
+        t["scheme"], "".join(f"--{k}:{v};" for k, v in t.items() if k != "scheme"), ESCALAS[tamano], fondos.data_uri(tema)
     )
     css = (RAIZ / "estilos.css").read_text(encoding="utf-8")
     css = css.replace("__POLO__", pj.PERSONAJES["polo"]["avatar"]).replace("__POLI__", pj.PERSONAJES["poli"]["avatar"])
+    css = css.replace("__POLOC__", pj.PERSONAJES["polo"]["cuerpo"]).replace("__POLIC__", pj.PERSONAJES["poli"]["cuerpo"])
     return f"<style>{variables}{css}</style>"
 
 
@@ -176,6 +178,15 @@ st.markdown(
     '<div class="duo"><div class="av polo"></div><div class="av poli"></div></div></div>',
     unsafe_allow_html=True,
 )
+
+# ---------- Personajes de cuerpo completo (el que acaba de contestar queda resaltado) ----------
+ultimo = next((m["quien"] for m in reversed(st.session_state.mensajes) if m["quien"] != "usuario"), None)
+lados = ""
+for clave in ("polo", "poli"):
+    estado = "activo" if (len(st.session_state.mensajes) <= 2 or ultimo == clave) else "inactivo"
+    lados += (f'<div class="lado {clave} {estado}" aria-hidden="true">'
+              f'<div class="etiqueta">{pj.PERSONAJES[clave]["nombre"]}</div><div class="fig"></div>'
+              '<div class="onda"><i></i><i></i><i></i><i></i></div></div>')
 
 # ---------- Conversación ----------
 st.markdown(

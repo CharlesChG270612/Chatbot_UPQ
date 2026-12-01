@@ -11,20 +11,26 @@ RAIZ = Path(__file__).parent / "assets"
 
 
 def _b64(nombre: str) -> str:
-    return "data:image/svg+xml;base64," + base64.b64encode((RAIZ / nombre).read_bytes()).decode()
+    ruta = RAIZ / nombre
+    if not ruta.exists() and ruta.suffix == ".jpg":  # sin la foto, usa el avatar dibujado
+        ruta = ruta.with_suffix(".svg")
+    mime = "image/svg+xml" if ruta.suffix == ".svg" else "image/jpeg"
+    return f"data:{mime};base64," + base64.b64encode(ruta.read_bytes()).decode()
 
 
 PERSONAJES = {
     "polo": {
         "nombre": "Polo",
         "rol": "Trámites y vida académica",
-        "avatar": _b64("polo_avatar.svg"),
+        "avatar": _b64("polo_avatar.jpg"),
+        "cuerpo": _b64("polo_cuerpo.jpg"),   # dentro de "polo",
         "entradas": ["¡Va! ", "Claro, te explico. ", "Mira, así funciona: ", "De volada: ", ""],
     },
     "poli": {
         "nombre": "Poli",
         "rol": "Apoyos y vida en el campus",
-        "avatar": _b64("poli_avatar.svg"),
+        "avatar": _b64("poli_avatar.jpg"),
+        "cuerpo": _b64("poli_cuerpo.jpg"),   # dentro de "poli"
         "entradas": ["¡Con gusto! ", "Te cuento: ", "Esto te sirve: ", "¡Claro que sí! ", ""],
     },
 }

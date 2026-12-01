@@ -76,10 +76,17 @@
     try { rec.start(); } catch (err) { mostrar('No se pudo iniciar el micrófono.'); }
   });
 
+    let turno = 0;
+  function marcar(quien, on) {
+    const el = d.querySelector('.lado.' + quien);
+    if (el) el.classList.toggle('hablando', on);
+  }
   function hablar(lista) {
     const s = window.speechSynthesis;
     if (!s) return;
     s.cancel();
+    const t = ++turno;
+    d.querySelectorAll('.lado.hablando').forEach(e => e.classList.remove('hablando'));
     const voces = s.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith('es'));
     const voz = voces.find(v => v.lang.toLowerCase() === (window.__upqLang || 'es-mx').toLowerCase()) || voces[0];
     lista.forEach(m => {
@@ -88,10 +95,16 @@
       if (voz) u.voice = voz;
       u.pitch = m.quien === 'poli' ? 1.35 : 0.8;
       u.rate = 1.02;
+      u.onstart = () => { if (t === turno) marcar(m.quien, true); };
+      u.onend = u.onerror = () => { if (t === turno) marcar(m.quien, false); };
       s.speak(u);
     });
   }
-  function detener() { if (window.speechSynthesis) window.speechSynthesis.cancel(); }
+  function detener() {
+    turno++;
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    d.querySelectorAll('.lado.hablando').forEach(e => e.classList.remove('hablando'));
+  }
   function bajar() {
     const el = d.querySelector('[data-testid="stMain"]') || d.querySelector('section.main');
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
