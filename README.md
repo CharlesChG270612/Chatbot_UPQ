@@ -1,8 +1,8 @@
 # Asistente virtual UPQ · Clasificador de intenciones con ML supervisado
 
-Tarea especial 2/2. Chatbot de preguntas frecuentes de la **Universidad Politécnica de Querétaro** basado en **TF-IDF + aprendizaje supervisado** (scikit-learn). Todo corre **localmente**: sin APIs comerciales ni servicios en la nube.
+Chatbot de preguntas frecuentes de la **Universidad Politécnica de Querétaro** basado en **TF-IDF + aprendizaje supervisado** (scikit-learn). Todo corre **localmente**: sin APIs comerciales ni servicios en la nube.
 
-**Integrantes:** _(escribir nombres del equipo)_
+
 
 ## Contenido
 
