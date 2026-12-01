@@ -59,6 +59,3 @@ Se abre en http://localhost:8501.
 | Naive Bayes | 0.803 | 0.770 |
 | KNN | 0.688 | 0.659 |
 
-## Nota sobre las respuestas
-
-Las respuestas oficiales son generales y remiten a https://www.upq.mx para datos que cambian (costos, fechas, convocatorias). Verifica y ajusta la columna `respuesta` del CSV con información oficial vigente antes de la entrega; después ejecuta `python entrenar.py` (las respuestas se leen del CSV, no requieren reentrenar si solo cambias ese texto).
