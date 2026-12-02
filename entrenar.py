@@ -58,3 +58,13 @@ modelo_final = modelos()[mejor].fit(X_all, df["intencion"])
 joblib.dump(modelo_final, "modelos/modelo.pkl")
 joblib.dump(vec_final, "modelos/vectorizador.pkl")
 print("Guardados modelos/modelo.pkl y modelos/vectorizador.pkl")
+
+# ---------- Etapa 2: preguntas frecuentes (KNN de 1 vecino, coseno) con datos/faq_upq.csv ----------
+faq = pd.read_csv("datos/faq_upq.csv")
+pares = [(q.strip(), t) for t, qs in zip(faq["tema"], faq["preguntas"]) for q in str(qs).split("|") if q.strip()]
+Xq, yq = [p[0] for p in pares], [p[1] for p in pares]
+vec_faq = nuevo_vectorizador()
+knn_faq = KNeighborsClassifier(n_neighbors=1, metric="cosine").fit(vec_faq.fit_transform(Xq), yq)
+joblib.dump(knn_faq, "modelos/faq_modelo.pkl")
+joblib.dump(vec_faq, "modelos/faq_vectorizador.pkl")
+print(f"FAQ: {len(set(yq))} temas, {len(yq)} preguntas -> modelos/faq_modelo.pkl y faq_vectorizador.pkl")

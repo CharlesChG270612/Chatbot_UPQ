@@ -76,7 +76,7 @@
     try { rec.start(); } catch (err) { mostrar('No se pudo iniciar el micrófono.'); }
   });
 
-    let turno = 0;
+  let turno = 0;
   function marcar(quien, on) {
     const el = d.querySelector('.lado.' + quien);
     if (el) el.classList.toggle('hablando', on);

@@ -23,14 +23,14 @@ PERSONAJES = {
         "nombre": "Polo",
         "rol": "Trámites y vida académica",
         "avatar": _b64("polo_avatar.jpg"),
-        "cuerpo": _b64("polo_cuerpo.jpg"),   # dentro de "polo",
+        "cuerpo": _b64("polo_cuerpo.jpg"),
         "entradas": ["¡Va! ", "Claro, te explico. ", "Mira, así funciona: ", "De volada: ", ""],
     },
     "poli": {
         "nombre": "Poli",
         "rol": "Apoyos y vida en el campus",
         "avatar": _b64("poli_avatar.jpg"),
-        "cuerpo": _b64("poli_cuerpo.jpg"),   # dentro de "poli"
+        "cuerpo": _b64("poli_cuerpo.jpg"),
         "entradas": ["¡Con gusto! ", "Te cuento: ", "Esto te sirve: ", "¡Claro que sí! ", ""],
     },
 }
@@ -56,6 +56,19 @@ RESPONDE = {
     "posgrado": "polo",
     "vinculacion_industria": "poli",
     "saludo": "polo",
+    "carrera_mecatronica": "polo",
+    "carrera_automotriz": "polo",
+    "carrera_manufactura": "polo",
+    "carrera_ti": "polo",
+    "carrera_datos_ia": "polo",
+    "carrera_administracion": "polo",
+    "carrera_comercio": "polo",
+    "duracion_carreras": "polo",
+    "modalidades": "polo",
+    "horarios": "poli",
+    "fundadores": "poli",
+    "formacion_dual": "poli",
+    "fuera_de_tema": "polo",
 }
 QUIEN_NO_ENTIENDE = "polo"
 
@@ -65,6 +78,11 @@ SALUDO_POLI = (
     "Pregúntanos por admisión, costos, becas, estadía, titulación y más."
 )
 DESPEDIDA = "¡Hasta pronto! Aquí estaremos Polo y yo cuando nos necesites. ¡Éxito en la UPQ!"
+FUERA_DE_TEMA = (
+    "No puedo contestar esa pregunta porque no es sobre la Universidad Politécnica de Querétaro. Solo respondo dudas de la UPQ: "
+    "carreras, admisión, costos, becas, calendario, estadías, servicio social, titulación, trámites e instalaciones. "
+    "Si tu pregunta sí es de la UPQ, intenta decirla mencionando el tema (por ejemplo: admisión, becas o carreras)."
+)
 FALLBACK = (
     "Esa no me la sé todavía. Puedo ayudarte con ubicación, contacto, oferta educativa, admisión, "
     "costos, becas, calendario, estadía, servicio social, titulación, inglés, trámites escolares "

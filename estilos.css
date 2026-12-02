@@ -178,47 +178,35 @@ html, body, .stApp, [data-testid="stAppViewContainer"]{ font-family:'Figtree',sy
   .lado.activo .fig, .lado.hablando .fig, .lado.activo .onda i{ animation:none; }
   .lado.activo .onda i{ height:12px; }
 }
+
 /* ---------- Mayor legibilidad sobre los fondos ---------- */
-/* Velo suave sobre el dibujo (toma el color del tema) */
 .stApp{
   background:
     linear-gradient(color-mix(in srgb, var(--fondo) 38%, transparent), color-mix(in srgb, var(--fondo) 38%, transparent)),
     var(--fondo-img) center bottom / cover no-repeat fixed,
     var(--fondo) !important;
 }
-
-/* Nombre y rol de quien habla, en etiqueta con fondo */
 .fila .quien{
   display:inline-block; background:var(--tarjeta); color:var(--tinta);
   border:1.5px solid var(--borde); border-radius:999px; padding:3px 14px;
   font-weight:600; box-shadow:0 2px 8px rgba(0,0,0,.18);
 }
 .fila .quien b{ font-weight:800; }
-
-/* "Empieza con una de estas" */
 .sugeridas{
   display:inline-block; background:var(--tarjeta); color:var(--tinta);
   border:1.5px solid var(--borde); border-radius:999px; padding:4px 16px;
   font-weight:700; box-shadow:0 2px 8px rgba(0,0,0,.18);
 }
-
-/* Intención y confianza */
 .meta{
   display:inline-block; background:var(--tarjeta); color:var(--tinta);
   border:1px solid var(--borde); border-radius:999px; padding:2px 12px; font-weight:500;
 }
-
-/* Burbujas: texto más fuerte y borde más marcado */
 .burbuja{
   font-weight:500; border:1.5px solid var(--borde); border-left:6px solid var(--c);
   box-shadow:0 4px 14px rgba(0,0,0,.18);
 }
 .fila.usuario .burbuja{ font-weight:600; }
-
-/* Botones de preguntas sugeridas */
 .stButton > button{ border-width:2px; font-weight:700; box-shadow:0 2px 8px rgba(0,0,0,.18); }
-
-/* Botón de Configuración */
 [data-testid="stPopover"] button{ border-width:2px; font-weight:700; box-shadow:0 2px 8px rgba(0,0,0,.18); }
 
 /* ---------- Avatares del chat más grandes ---------- */

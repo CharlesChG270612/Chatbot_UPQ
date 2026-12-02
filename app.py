@@ -17,17 +17,20 @@ import streamlit.components.v1 as components
 
 import utils  # noqa: F401  (necesario para deserializar el vectorizador)
 import personajes as pj
+import alcance
 import fondos
+from faq import BuscadorFAQ
 
 UMBRAL_DEFECTO = 0.40
+USAR_FAQ = True  # False = solo el clasificador del corpus principal (sin la etapa de preguntas frecuentes)
 RAIZ = Path(__file__).parent
 SUGERIDAS = [
     "¿Cuál es la historia de la UPQ?",
     "¿Qué carreras hay?",
+    "¿Qué se estudia en mecatrónica?",
+    "¿Cuánto dura la carrera?",
+    "¿Quiénes son los fundadores?",
     "¿Cómo me inscribo?",
-    "¿Dónde está el reglamento?",
-    "¿Cuál es el calendario escolar?",
-    "¿Hay becas?",
 ]
 
 # Paletas: claro y oscuro (azul marino)
@@ -60,7 +63,7 @@ def cargar():
         .set_index("intencion")["respuesta"]
         .to_dict()
     )
-    return modelo, vectorizador, respuestas
+    return modelo, vectorizador, respuestas, BuscadorFAQ()
 
 
 def estilos(tema: str, tamano: str) -> str:
@@ -116,6 +119,26 @@ def responder(texto: str, umbral: float) -> list[dict]:
     i = probas.argmax()
     intencion, confianza = modelo.classes_[i], float(probas[i])
 
+    # Preguntas frecuentes (datos/faq_upq.csv): gana si se parece mucho a una pregunta guardada
+    fuerte, debil = alcance.vocabulario(texto)
+    tema, quien_faq, resp_faq, sim = buscador.buscar(texto)
+    usar_faq = USAR_FAQ and (
+        sim >= 0.92
+        or ((fuerte or debil) and (
+            (sim >= 0.50 and sim >= confianza + 0.05)
+            or (intencion == "fuera_de_tema" and fuerte and confianza < 0.80 and sim >= 0.50)
+            or (confianza < umbral and sim >= 0.38)
+        ))
+    )
+    if usar_faq:
+        info = f"Pregunta frecuente: {tema} · similitud: {sim:.0%}"
+        return [{"quien": quien_faq, "texto": pj.con_entrada(quien_faq, resp_faq), "info": info}]
+
+    # Filtro de alcance: solo se contestan preguntas relacionadas con la UPQ
+    if not alcance.en_alcance(texto, intencion, confianza):
+        info = f"Fuera de alcance · mejor candidata: {intencion} ({confianza:.0%})"
+        return [{"quien": pj.QUIEN_NO_ENTIENDE, "texto": pj.FUERA_DE_TEMA, "info": info}]
+
     if confianza < umbral:
         info = f"No reconocida · mejor candidata: {intencion} ({confianza:.0%} < {umbral:.0%})"
         return [{"quien": pj.QUIEN_NO_ENTIENDE, "texto": pj.FALLBACK, "info": info}]
@@ -135,7 +158,7 @@ def preguntar(texto: str):
     st.session_state.pendiente = texto
 
 
-modelo, vectorizador, respuestas = cargar()
+modelo, vectorizador, respuestas, buscador = cargar()
 
 # ---------- Estado ----------
 if "mensajes" not in st.session_state:
@@ -187,6 +210,7 @@ for clave in ("polo", "poli"):
     lados += (f'<div class="lado {clave} {estado}" aria-hidden="true">'
               f'<div class="etiqueta">{pj.PERSONAJES[clave]["nombre"]}</div><div class="fig"></div>'
               '<div class="onda"><i></i><i></i><i></i><i></i></div></div>')
+st.markdown(lados, unsafe_allow_html=True)
 
 # ---------- Conversación ----------
 st.markdown(
