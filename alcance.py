@@ -22,7 +22,7 @@ DEBIL = re.compile(
     r"descuento\w*|financier\w*|calificacion\w*|puente|residencia|practicas|carta|cedula|bilingue|frances|aleman|areas|historial|ahi|"
     r"baja|tramite\w*|certificado\w*|escolar\w*|libros|prestamo\w*|canchas|gimnasio|comedor|servicio medico|seguro|culturales|talleres|computo|estacionamiento|"
     r"conducta|normatividad|cluster\w*|pasantias|convenio\w*|huawei|posgrados|modalidad\w*|escuela|aula|"
-    r"pagar|parcialidad\w*|wifi|internet|uniforme\w*|edificio\w*|salon\w*|maestros|profesores|docentes|titulado\w*|egresado\w*|clases?|semestre\w*|inician|inicia|inicio|regresamos|vacacional\w*|festivo|deportiv\w*|vinculacion|periodo\w*|programas)\b")
+    r"instalacion\w*|infraestructura|pagar|parcialidad\w*|wifi|internet|uniforme\w*|edificio\w*|salon\w*|maestros|profesores|docentes|titulado\w*|egresado\w*|clases?|semestre\w*|inician|inicia|inicio|regresamos|vacacional\w*|festivo|deportiv\w*|vinculacion|periodo\w*|programas)\b")
 
 CONFIANZA_VOCABULARIO_DEBIL = 0.45
 

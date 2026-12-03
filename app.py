@@ -19,6 +19,7 @@ import utils  # noqa: F401  (necesario para deserializar el vectorizador)
 import personajes as pj
 import alcance
 import fondos
+import mapa
 from faq import BuscadorFAQ
 
 UMBRAL_DEFECTO = 0.40
@@ -54,7 +55,7 @@ st.set_page_config(page_title="Polo y Poli · Asistentes UPQ", page_icon="🐦",
 
 
 @st.cache_resource
-def cargar():
+def cargar(version: float = 0.0):  # «version» cambia cuando se editan los CSV y así se recarga solo
     modelo = joblib.load(RAIZ / "modelos" / "modelo.pkl")
     vectorizador = joblib.load(RAIZ / "modelos" / "vectorizador.pkl")
     respuestas = (
@@ -78,18 +79,40 @@ def estilos(tema: str, tamano: str) -> str:
 
 
 def texto_html(texto: str) -> str:
-    """Escapa el texto y convierte las URL en enlaces."""
+    """Escapa el texto, convierte las URL en enlaces y las líneas «- » / «1) » en listas."""
     seguro = html.escape(texto)
     seguro = re.sub(
         r"(https?://[^\s<]*[^\s<.,;:)])",
         r'<a href="\1" target="_blank" rel="noopener">\1</a>',
         seguro,
     )
-    return seguro.replace("\n", "<br>")
+    bloques, items, tipo = [], [], None
+
+    def cerrar():
+        nonlocal items, tipo
+        if items:
+            bloques.append(f"<{tipo}>" + "".join(f"<li>{x}</li>" for x in items) + f"</{tipo}>")
+        items, tipo = [], None
+
+    for linea in seguro.split("\n"):
+        m = re.match(r"^\s*(?:([-•])|(\d+)[.)])\s+(.*)$", linea)
+        if m:
+            nuevo_tipo = "ul" if m.group(1) else "ol"
+            if tipo and tipo != nuevo_tipo:
+                cerrar()
+            tipo = nuevo_tipo
+            items.append(m.group(3))
+        else:
+            cerrar()
+            if linea.strip():
+                bloques.append(f'<div class="par">{linea}</div>')
+    cerrar()
+    return "".join(bloques)
 
 
 def para_voz(texto: str) -> str:
     """Quita lo que suena mal al leerlo en voz alta (enlaces y correos)."""
+    texto = re.sub(r"(?m)^\s*(?:[-•]|\d+[.)])\s+", "", texto)
     texto = re.sub(r"\S+@\S+", "el correo indicado en pantalla", texto)
     texto = re.sub(r"https?://\S+", "el sitio de la UPQ", texto)
     return texto.replace("«", "").replace("»", "")
@@ -103,7 +126,7 @@ def mensaje_html(m: dict) -> str:
     return (
         f'<div class="fila {m["quien"]}"><div class="av {m["quien"]}" role="img" aria-label="{p["nombre"]}"></div>'
         f'<div class="col"><div class="quien"><b>{p["nombre"]}</b>{p["rol"]}</div>'
-        f'<div class="burbuja">{texto_html(m["texto"])}</div>{meta}</div></div>'
+        f'<div class="burbuja">{texto_html(m["texto"])}</div>{mapa.html() if m.get("mapa") else ""}{mapa.plano_html() if m.get("plano") else ""}{meta}</div></div>'
     )
 
 
@@ -132,7 +155,7 @@ def responder(texto: str, umbral: float) -> list[dict]:
     )
     if usar_faq:
         info = f"Pregunta frecuente: {tema} · similitud: {sim:.0%}"
-        return [{"quien": quien_faq, "texto": pj.con_entrada(quien_faq, resp_faq), "info": info}]
+        return [{"quien": quien_faq, "texto": pj.con_entrada(quien_faq, resp_faq), "info": info, "mapa": tema in mapa.TEMAS_CON_MAPA, "plano": tema in mapa.TEMAS_CON_PLANO}]
 
     # Filtro de alcance: solo se contestan preguntas relacionadas con la UPQ
     if not alcance.en_alcance(texto, intencion, confianza):
@@ -151,14 +174,14 @@ def responder(texto: str, umbral: float) -> list[dict]:
     if intencion == "despedida":
         return [{"quien": "poli", "texto": pj.DESPEDIDA, "info": info}]
     quien = pj.RESPONDE.get(intencion, pj.QUIEN_NO_ENTIENDE)
-    return [{"quien": quien, "texto": pj.con_entrada(quien, respuestas[intencion]), "info": info}]
+    return [{"quien": quien, "texto": pj.con_entrada(quien, respuestas[intencion]), "info": info, "mapa": intencion == "ubicacion", "plano": intencion in mapa.INTENCIONES_CON_PLANO}]
 
 
 def preguntar(texto: str):
     st.session_state.pendiente = texto
 
 
-modelo, vectorizador, respuestas, buscador = cargar()
+modelo, vectorizador, respuestas, buscador = cargar((RAIZ / "datos" / "corpus_upq.csv").stat().st_mtime + (RAIZ / "datos" / "faq_upq.csv").stat().st_mtime)
 
 # ---------- Estado ----------
 if "mensajes" not in st.session_state:
@@ -166,6 +189,7 @@ if "mensajes" not in st.session_state:
 
 # El tema y el tamaño se leen antes de dibujar los controles (valen lo del rerun anterior)
 st.markdown(estilos(st.session_state.get("tema", "Claro"), st.session_state.get("tamano", "Normal")), unsafe_allow_html=True)
+st.markdown(f"<style>{mapa.css()}</style>", unsafe_allow_html=True)
 
 # ---------- Configuración ----------
 with st.popover("Configuración", icon=":material/settings:"):

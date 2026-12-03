@@ -29,8 +29,16 @@ ciclos_formacion,polo,¿Qué son los ciclos de formación? | ¿Cómo se divide e
 cuatrimestres_anio,polo,¿Cuántos cuatrimestres hay al año? | ¿Cuánto dura un cuatrimestre? | ¿Cuáles son los periodos escolares?,"La UPQ trabaja con tres cuatrimestres al año: enero-abril, mayo-agosto y septiembre-diciembre, de cuatro meses cada uno. Las fechas exactas están en el calendario escolar de https://www.upq.mx."
 inicio_clases,polo,¿Cuándo empiezan las clases? | ¿Cuándo es el siguiente cuatrimestre? | ¿Cuándo entro a clases?,"El cuatrimestre de nuevo ingreso 2026 inició el 7 de septiembre de 2026. Para el siguiente periodo (enero-abril), revisa las fechas de inicio, evaluaciones y vacaciones en el calendario escolar de https://www.upq.mx."
 anios_carrera_total,polo,¿Cuántos años estudio para ser ingeniero en la UPQ? | ¿En cuánto tiempo me recibo? | ¿Cuánto tiempo falta para titularme?,"En modalidad presencial son 3 años 4 meses de estudios, incluyendo estancias y estadía. Después de la estadía y el servicio social puedes titularte con la titulación inmediata. Si estudias en modalidad sabatina, confirma la duración de tu programa en https://www.upq.mx."
-procesos_admision,polo,¿Cuántos procesos de admisión hay al año? | ¿Cuándo abre la convocatoria? | ¿Cuándo puedo entrar a la UPQ?,"La UPQ abre varios procesos de admisión al año (por ejemplo, primero, segundo y tercero en 2025). Las fechas de pre-registro, exámenes y resultados salen en cada convocatoria en https://www.upq.mx."
-curso_introductorio,polo,¿Qué es el curso introductorio? | ¿El curso introductorio es obligatorio? | ¿Cuáles son las etapas del proceso de admisión?,"El proceso tiene tres etapas obligatorias: curso introductorio, examen de habilidades del pensamiento y examen de conocimientos. Las fechas y horarios se avisan por correo electrónico."
+procesos_admision,polo,¿Cuántos procesos de admisión hay al año? | ¿Cuándo abre la convocatoria? | ¿Cuándo puedo entrar a la UPQ?,"La UPQ abre varios procesos de admisión al año (por ejemplo, primero, segundo y tercero en 2025). En cada convocatoria se publican:
+- Fechas de pre-registro
+- Fechas de los exámenes
+- Fecha de resultados
+Consúltalas en https://www.upq.mx."
+curso_introductorio,polo,¿Qué es el curso introductorio? | ¿El curso introductorio es obligatorio? | ¿Cuáles son las etapas del proceso de admisión?,"El proceso de admisión tiene tres etapas obligatorias:
+1) Curso introductorio.
+2) Examen de habilidades del pensamiento.
+3) Examen de conocimientos.
+Las fechas y horarios se avisan por correo electrónico."
 guia_examen,polo,¿Hay guía para el examen de admisión? | ¿Qué estudio para el examen de conocimientos? | ¿Cómo me preparo para el examen de la UPQ?,La convocatoria publica una guía para el examen de conocimientos. Descárgala junto con la convocatoria en https://www.upq.mx y repasa los temas del bachillerato relacionados con la carrera que elegiste.
 resultados_admision,polo,¿Dónde veo los resultados del examen? | ¿Cómo sé si me quedé en la UPQ? | ¿Cuándo salen los resultados de admisión?,"Los resultados se publican en https://www.upq.mx en la fecha que marca la convocatoria, junto con la convocatoria de inscripción para admitidos. Además recibes una carta de admitido con tu usuario y contraseña para acceder al Sistema Integral."
 sin_prepa,polo,¿Puedo entrar sin terminar la prepa? | ¿Puedo inscribirme si aún estoy en sexto semestre? | ¿Qué pasa si no he terminado el bachillerato?,Debes haber concluido el bachillerato antes de iniciar estudios. Para el proceso se acepta certificado o constancia de bachillerato. Revisa los detalles de tu caso en la convocatoria de https://www.upq.mx.
@@ -38,7 +46,11 @@ sin_lugar_pase,polo,¿Qué pasa si no obtengo lugar en la UPQ? | ¿Qué hago si 
 continuidad_utc,polo,¿Puedo continuar en la UPQ si estudié en la UTC? | ¿Qué convenios tiene la UPQ con otras universidades? | ¿Hay convenio con la UNAQ?,"La UPQ ha firmado convenios de continuidad de estudios con otras instituciones, como la Universidad Aeronáutica en Querétaro (UNAQ) y la Universidad Tecnológica de Corregidora (UTC), cuyos estudiantes de Mecatrónica pueden continuar una ingeniería en la UPQ por equivalencia."
 equivalencia_traslado,polo,¿Puedo entrar a la UPQ desde otra universidad? | ¿Aceptan equivalencia de materias? | ¿Puedo cambiarme a la UPQ?,"Sí, hay estudiantes que ingresan por equivalencia tras iniciar su carrera en otra universidad. Cada caso se revisa en Servicios Escolares; pregunta requisitos y fechas en https://www.upq.mx."
 reembolso,polo,¿Me devuelven el pago del proceso de admisión? | ¿Hay reembolso si no entro? | ¿Puedo recuperar mi pago de la ficha?,No. La convocatoria indica que no hay reembolsos del pago del proceso de admisión. Revisa bien tu elección de programa antes de pagar.
-correo_documentos,polo,¿A qué correo envío mis documentos de admisión? | ¿Qué documentos debo mandar? | ¿Cómo envío mis papeles para la admisión?,"Envía tus documentos escaneados en PDF a proceso.admision@upq.edu.mx: comprobante de pago, certificado o constancia de bachillerato, acta de nacimiento e identificación oficial."
+correo_documentos,polo,¿A qué correo envío mis documentos de admisión? | ¿Qué documentos debo mandar? | ¿Cómo envío mis papeles para la admisión?,"Envía tus documentos escaneados en PDF a proceso.admision@upq.edu.mx:
+- Comprobante de pago
+- Certificado o constancia de bachillerato
+- Acta de nacimiento
+- Identificación oficial"
 cambio_carrera,polo,¿Puedo cambiarme de carrera? | ¿Cómo cambio de carrera dentro de la UPQ? | ¿Se puede cambiar de ingeniería?,Los cambios de carrera se gestionan en Servicios Escolares y se rigen por el Reglamento de Estudios. Pregunta requisitos y fechas con tu tutor o en https://www.upq.mx.
 admision_sabatina,polo,¿Cómo entro a la carrera sabatina? | ¿La modalidad mixta tiene otro examen? | ¿Cómo me inscribo en clases de sábado?,La modalidad mixta (clases sabatinas) está disponible en cinco programas y se solicita en el mismo proceso de admisión. Selecciona la modalidad al hacer tu pre-registro en https://www.upq.mx.
 sistema_integral,polo,¿Qué es el Sistema Integral? | ¿Dónde entro con mi usuario y contraseña de la UPQ? | ¿Cómo consulto mi información como alumno?,"Tras ser admitido recibes una carta con tu usuario y contraseña para acceder al Sistema Integral de la universidad, donde consultas tu información escolar. Si tienes problemas de acceso, escribe a recepcion@upq.mx."
@@ -62,9 +74,27 @@ rectoria,poli,¿Dónde está la rectoría? | ¿En qué edificio está la rector�
 pagina_web,poli,¿Cuál es la página web de la UPQ? | ¿Dónde encuentro información oficial? | ¿Cuál es el sitio de la universidad?,"El sitio oficial de la UPQ es https://www.upq.mx. Ahí encuentras convocatorias, oferta académica, calendario escolar, marco jurídico y directorio."
 redes_sociales,poli,¿Tienen Facebook o Instagram? | ¿Cuáles son las redes sociales de la UPQ? | ¿Dónde sigo a la UPQ?,La UPQ tiene redes sociales oficiales; encuentras los enlaces en https://www.upq.mx. Revisa que sean las cuentas verificadas para evitar páginas falsas.
 como_llegar,poli,¿Cómo llego a la UPQ en transporte público? | ¿Cómo llego a la universidad? | ¿Hay transporte para llegar a la UPQ?,"La UPQ está en Carretera Estatal 420 S/N, El Rosario, El Marqués, Querétaro, C.P. 76240. Revisa el mapa e indicaciones de llegada en https://www.upq.mx y verifica las rutas de transporte vigentes en tu zona."
-cuantas_carreras,polo,¿Cuántas carreras ofrece la UPQ? | ¿Cuántas ingenierías hay? | ¿Cuántas licenciaturas hay en la UPQ?,"En la convocatoria 2026 la UPQ ofrece siete programas: cinco ingenierías (Datos e IA, Tecnología Automotriz, Mecatrónica, Manufactura Avanzada y Tecnologías de la Información e Innovación Digital) y dos licenciaturas (Administración y Comercio Internacional y Aduanas)."
-lista_ingenierias,polo,¿Cuáles son las ingenierías de la UPQ? | ¿Qué ingenierías puedo estudiar? | Dime las ingenierías,"Las ingenierías son: Datos e Inteligencia Artificial, Tecnología Automotriz, Mecatrónica, Manufactura Avanzada y Tecnologías de la Información e Innovación Digital. Pregunta por cada una para conocer su perfil."
-lista_licenciaturas,polo,¿Cuáles son las licenciaturas de la UPQ? | ¿Qué licenciaturas hay? | Dime las licenciaturas,"Las licenciaturas son: Administración, y Comercio Internacional y Aduanas. Pregunta por cada una para conocer su perfil."
+cuantas_carreras,polo,¿Cuántas carreras ofrece la UPQ? | ¿Cuántas ingenierías hay? | ¿Cuántas licenciaturas hay en la UPQ?,"En la convocatoria 2026 la UPQ ofrece siete programas.
+Ingenierías:
+- Datos e Inteligencia Artificial
+- Tecnología Automotriz
+- Mecatrónica
+- Manufactura Avanzada
+- Tecnologías de la Información e Innovación Digital
+Licenciaturas:
+- Administración
+- Comercio Internacional y Aduanas"
+lista_ingenierias,polo,¿Cuáles son las ingenierías de la UPQ? | ¿Qué ingenierías puedo estudiar? | Dime las ingenierías,"Las ingenierías de la UPQ son:
+- Datos e Inteligencia Artificial
+- Tecnología Automotriz
+- Mecatrónica
+- Manufactura Avanzada
+- Tecnologías de la Información e Innovación Digital
+Pregunta por cada una para conocer su perfil."
+lista_licenciaturas,polo,¿Cuáles son las licenciaturas de la UPQ? | ¿Qué licenciaturas hay? | Dime las licenciaturas,"Las licenciaturas de la UPQ son:
+- Administración
+- Comercio Internacional y Aduanas
+Pregunta por cada una para conocer su perfil."
 carreras_antes,polo,¿Qué carreras tenía antes la UPQ? | ¿Cómo se llamaban antes las carreras? | ¿Ya no hay ingeniería en sistemas computacionales?,"En años anteriores el sitio de la UPQ listaba programas como Ingeniería en Sistemas Computacionales, Tecnologías de Manufactura, Redes y Telecomunicaciones, Negocios Internacionales y Administración y Gestión Empresarial. La oferta actual (7 programas) está en https://www.upq.mx."
 datos_lanzamiento,polo,¿Cuándo se abrió ingeniería en datos? | ¿Ingeniería de datos es una carrera nueva? | ¿Desde cuándo existe la carrera de datos?,"La UPQ lanzó la Ingeniería en Datos en 2024, hoy Ingeniería de Datos e Inteligencia Artificial, pensada para la industria de data centers y tecnologías de la información del Bajío."
 carrera_programar,polo,"¿Qué carrera es para programar? | Me gusta programar, ¿qué estudio? | ¿Dónde aprendo a programar en la UPQ?","Si te gusta programar, mira Tecnologías de la Información e Innovación Digital (software, aplicaciones y bases de datos) e Ingeniería de Datos e IA (modelos predictivos). Mecatrónica también programa sistemas de control y robots."
@@ -99,3 +129,16 @@ certificaciones,polo,¿Puedo obtener certificaciones en la UPQ? | ¿Hay certific
 estancia_vs_estadia,polo,"¿Cuál es la diferencia entre estancia y estadía? | ¿Estancia y estadía son lo mismo? | ¿Qué va primero, la estancia o la estadía?","No son lo mismo. Las estancias son dos, de medio tiempo y mínimo 60 horas, al concluir los ciclos 1 y 2. La estadía es una sola, de 600 horas, al final de la carrera."
 sombra_arteaga,polo,¿Qué es La Sombra de Arteaga? | ¿Dónde se publicó el decreto de la UPQ? | ¿Cuál es el decreto de creación de la UPQ?,"La Sombra de Arteaga es el Periódico Oficial del Gobierno del Estado de Querétaro. En él se publicó el decreto que creó la UPQ como organismo público descentralizado, cuya creación se autorizó en octubre de 2005."
 ocupacion_egresados,poli,¿Los egresados de la UPQ consiguen trabajo? | ¿Qué tan fácil es encontrar empleo al salir? | ¿Hay empleo para los egresados?,"La UPQ destaca la amplia ocupación de sus egresados gracias a la titulación inmediata, las estadías y su vinculación con clústeres y empresas. Para estadísticas por carrera, consulta https://www.upq.mx."
+instalaciones,poli,¿Cuáles son las instalaciones de la UPQ? | ¿Qué instalaciones tiene la universidad? | ¿Qué edificios tiene la UPQ? | Muéstrame el mapa de la universidad | Mapa de las instalaciones | Plano del campus | ¿Dónde está cada edificio? | ¿Cómo se distribuye el campus? | ¿Qué hay dentro de la UPQ? | Instalaciones de la universidad,"Estas son las instalaciones del campus de la UPQ:
+- Edificio A (Rectoría)
+- Edificio B
+- Edificio C
+- LT1
+- CAPTA
+- CIDEA
+- Biblioteca
+- Cafetería «KFE» y Cafetería
+- Talleres co-curriculares
+- Canchas de usos múltiples
+- Canchas de fútbol
+Abajo te dejo el mapa para ubicarlas. Cuando estés inscrito, revisa tu Sistema Integral para ubicar tu grupo."
