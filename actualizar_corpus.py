@@ -107,13 +107,36 @@ posgrado = [
     "horarios de la maestría", "maestría para ingenieros", "hay maestrias en la universidad politecnica", "maestria industria 4.0 requisitos", "posgrados disponibles",
 ]
 
-df = df[~df.intencion.isin(["historia", "reglamento", "vinculacion_industria", "posgrado"])]
+
+# ---------- Identidad institucional ----------
+mision_r = (
+    'La misión de la UPQ: somos una Institución Pública de Educación Superior con una oferta educativa de calidad, visión global y acento Automotriz, que cumple con estándares y certificaciones de formación profesional y desarrollo humano. Buscamos una formación integral para generar capital humano que sea agente de cambio, se vincule con el sector productivo y reconozca las tendencias de la industria 4.0, la economía circular, la innovación y la responsabilidad social empresarial. Nos comprometemos con el bienestar, el desarrollo social y tecnológico, la equidad, la pertinencia de nuestros programas educativos y una estrategia de sustentabilidad y sostenibilidad. Más información en https://www.upq.mx.')
+mision = ['cuál es la misión de la upq', 'misión de la universidad', 'dime la misión', 'qué dice la misión de la UPQ', 'cuál es la misión institucional', 'misión upq', 'me puedes decir la misión de la universidad', 'qué es lo que se propone la universidad según su misión', 'cuál es el propósito de la UPQ', 'para qué existe la universidad politécnica de querétaro', 'misión de la universidad politécnica de querétaro', 'quiero conocer la misión', 'cuál es su misión', 'a qué se dedica la UPQ según su misión', 'qué compromiso tiene la upq con la sociedad', 'la universidad tiene misión', 'cuál es la razón de ser de la UPQ', 'misión y compromiso de la upq', 'qué busca formar la upq', 'dónde puedo ver la misión de la UPQ', 'explícame la misión de la universidad', 'qué significa acento automotriz en la misión', 'cuál es la filosofía institucional de la UPQ', 'cuál es la misión de esta universidad', 'me das la misión de la UPQ']
+
+vision_r = (
+    'La visión de la UPQ: aspiramos a ser para el año 2030 la Institución de Educación Superior más grande del subsistema educativo tecnológico, politécnico y con acento Automotriz; alcanzar los estándares de excelencia educativa, desarrollo tecnológico, científico y de energías limpias, y mantener el liderazgo universitario con vocación industrial del estado. Más información en https://www.upq.mx.')
+vision = ['cuál es la visión de la upq', 'visión de la universidad', 'dime la visión', 'qué dice la visión de la UPQ', 'cuál es la visión institucional', 'visión upq', 'me puedes decir la visión de la universidad', 'cómo se ve la upq en 2030', 'qué aspira ser la UPQ', 'qué meta tiene la universidad para 2030', 'visión de la universidad politécnica de querétaro', 'quiero conocer la visión', 'cuál es su visión', 'hacia dónde va la upq', 'a futuro qué quiere lograr la UPQ', 'la universidad tiene visión', 'cuál es el objetivo de la UPQ para 2030', 'visión y metas de la upq', 'qué quiere ser la upq', 'dónde puedo ver la visión de la UPQ', 'explícame la visión de la universidad', 'cuál es la visión de esta universidad', 'me das la visión de la UPQ', 'qué liderazgo busca la UPQ', 'misión y visión de la upq']
+
+politica_calidad_r = (
+    'La Política de Calidad de la UPQ establece el compromiso de apoyar su Misión y Visión, orientar su proceso de Operación Académica y Administración Escolar, satisfacer la responsabilidad social y gestionar la propiedad intelectual. Su fin es brindar servicios de educación superior que satisfagan consistentemente los requisitos del alumnado y de las partes interesadas, con un enfoque de mejora continua basado en la implementación, operación y eficacia de un Sistema de Gestión de la Calidad. Más información en https://www.upq.mx.')
+politica_calidad = ['cuál es la política de calidad de la upq', 'política de calidad', 'dime la política de calidad', 'qué dice la política de calidad de la UPQ', 'política de calidad de la universidad', 'la upq tiene política de calidad', 'cuál es el compromiso de calidad de la universidad', 'qué es la política de calidad', 'política de calidad upq', 'la UPQ tiene sistema de gestión de la calidad', 'qué sistema de gestión de calidad usa la UPQ', 'cómo garantiza la upq la calidad educativa', 'la universidad está certificada en calidad', 'me puedes decir la política de calidad de la universidad', 'explícame la política de calidad', 'qué compromiso tiene la UPQ con la mejora continua', 'qué dice la UPQ sobre propiedad intelectual y calidad', 'dónde puedo ver la política de calidad', 'cuál es la política de calidad de esta universidad', 'política de calidad de la universidad politécnica de querétaro', 'quiero conocer la política de calidad', 'cómo se asegura la calidad en la UPQ', 'qué es el SGC de la UPQ', 'calidad en la upq', 'me das la política de calidad de la UPQ']
+
+objetivos_calidad_r = (
+    'Los objetivos de la calidad de la UPQ para la prestación de su Servicio Educativo son:\nn1) Calidad: asegurar la calidad educativa de la universidad.\nn2) Enfoque al cliente: satisfacer las necesidades educativas del alumnado.\nn3) Pertinencia: asegurar la pertinencia del Servicio Educativo mediante el grado de satisfacción medido en los procesos de Estancias y Estadías, y de Seguimiento a Egresadas y Egresados.\nn4) Mejora continua: desempeñar acciones que fortalezcan, desarrollen y potencialicen los recursos de la universidad.\nMás información en https://www.upq.mx.')
+objetivos_calidad = ['cuáles son los objetivos de calidad de la upq', 'objetivos de la calidad', 'dime los objetivos de calidad', 'qué objetivos de calidad tiene la UPQ', 'objetivos de calidad de la universidad', 'cuántos objetivos de calidad tiene la upq', 'cuáles son los objetivos de la calidad de la universidad', 'objetivos de calidad upq', 'qué objetivos persigue el sistema de gestión de calidad', 'enumera los objetivos de calidad', 'lista de objetivos de calidad de la UPQ', 'qué es la pertinencia en los objetivos de calidad', 'explícame los objetivos de calidad', 'cuáles son los objetivos del servicio educativo', 'qué objetivos tiene la upq para el servicio educativo', 'quiero conocer los objetivos de calidad', 'los objetivos de calidad incluyen mejora continua', 'qué es enfoque al cliente en la UPQ', 'dónde puedo ver los objetivos de calidad', 'objetivos de calidad de la universidad politécnica de querétaro', 'cuáles son los 4 objetivos de calidad', 'me das los objetivos de calidad de la UPQ', 'con qué se mide la pertinencia del servicio educativo', 'qué objetivos tiene la UPQ para su alumnado', 'política y objetivos de calidad de la upq']
+
+df = df[~df.intencion.isin(["historia", "reglamento", "vinculacion_industria", "posgrado",
+                              "mision", "vision", "politica_calidad", "objetivos_calidad"])]
 df = pd.concat([
     df,
     agrega("historia", historia_r, historia),
     agrega("reglamento", reglamento_r, reglamento),
     agrega("vinculacion_industria", vinc_r, vinc),
     agrega("posgrado", posgrado_r, posgrado),
+    agrega("mision", mision_r, mision),
+    agrega("vision", vision_r, vision),
+    agrega("politica_calidad", politica_calidad_r, politica_calidad),
+    agrega("objetivos_calidad", objetivos_calidad_r, objetivos_calidad),
 ], ignore_index=True)
 df.to_csv(RUTA, index=False, encoding="utf-8")
 print(df.intencion.value_counts().to_string())
